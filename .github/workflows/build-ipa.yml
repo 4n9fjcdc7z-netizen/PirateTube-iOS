@@ -8,13 +8,18 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install XcodeGen
-        run: brew install xcodegen
+      - name: Install XcodeGen Fast
+        run: |
+          curl -sL https://github.com -o xcodegen.zip
+          unzip -q xcodegen.zip
+          sudo cp -r xcodegen/bin/xcodegen /usr/local/bin/
+          sudo mkdir -p /usr/local/share
+          sudo cp -r xcodegen/share/xcodegen /usr/local/share/
       - name: Generate Xcode Project
         run: xcodegen generate
       - name: Build Unsigned App
         run: |
-          xcodebuild -project PirateTube.xcodeproj -scheme PirateTube -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR=build
+          xcodebuild -project PirateTube.xcodeproj -scheme PirateTube -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR=build
       - name: Package IPA
         run: |
           mkdir -p Payload

@@ -1,4 +1,5 @@
-name: Build Unsigned iOS IPA
+
+      name: Build Unsigned iOS IPA
 on:
   push:
   workflow_dispatch:
@@ -8,13 +9,8 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install XcodeGen Fast
-        run: |
-          curl -sL https://github.com -o xcodegen.zip
-          unzip -q xcodegen.zip
-          sudo cp -r xcodegen/bin/xcodegen /usr/local/bin/
-          sudo mkdir -p /usr/local/share
-          sudo cp -r xcodegen/share/xcodegen /usr/local/share/
+      - name: Install XcodeGen
+        run: brew install xcodegen
       - name: Generate Xcode Project
         run: xcodegen generate
       - name: Build Unsigned App
